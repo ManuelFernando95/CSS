@@ -1,5 +1,6 @@
 .card__button {
     display: inline-block;
+    align-self: flex-start;
     margin-top: 15px;
     padding: 12px 24px;
     background-color: transparent;

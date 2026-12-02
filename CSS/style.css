@@ -13,6 +13,11 @@
     --color-oferta: #fbbf24;
     --glow-primario: 0 0 10px rgba(56, 189, 248, 0.35), 0 0 20px rgba(56, 189, 248, 0.15);
     --glow-secundario: 0 0 10px rgba(167, 139, 250, 0.35), 0 0 20px rgba(167, 139, 250, 0.15);
+
+    /* Escala de espaciado (usada por gap en los contenedores flex) */
+    --espaciado-pequeno: 10px;
+    --espaciado-medio: 20px;
+    --espaciado-grande: 30px;
 }
 
 * {
@@ -26,6 +31,27 @@ body {
     color: var(--color-texto);
     background-color: var(--color-fondo);
     line-height: 1.6;
-    padding: 20px;
+}
+
+/* Macro-arquitectura: la página ocupa el 100% del alto y empuja el footer al fondo.
+   El padding de 20px que antes tenía el body pasa aquí para que 100vh no genere scroll extra. */
+.app-layout {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
+    padding: 20px;
+}
+
+/* Aside y main lado a lado; absorbe todo el alto disponible */
+.main-wrapper {
+    display: flex;
+    flex: 1;
+    gap: var(--espaciado-medio);
+}
+
+@media (max-width: 768px) {
+    .main-wrapper {
+        flex-direction: column;
+        gap: 0;
+    }
 }

@@ -1,4 +1,9 @@
 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--espaciado-medio);
     background-image: linear-gradient(rgba(10, 10, 15, 0.5), rgba(10, 10, 15, 0.8)), url("../pexels-fidan-nazim-qizi-134456769-39083618.jpg");
     background-size: cover;
     background-position: center;
@@ -8,9 +13,22 @@
     border-radius: 8px 8px 0 0;
 }
 
+.header__logo {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-size: 1.4em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: text-shadow 0.3s ease;
+}
+
+.header__logo:hover {
+    text-shadow: var(--glow-primario);
+}
+
 .header__nav-list {
     display: flex;
-    gap: 30px;
+    gap: var(--espaciado-medio);
     list-style-type: none;
 }
 

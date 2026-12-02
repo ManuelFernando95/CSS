@@ -1,13 +1,27 @@
 .main {
+    flex: 1;
+    min-width: 0;
     padding: 20px 0;
 }
 
+/* Vitrina: las tarjetas se reparten en filas de 2 y se estiran a la misma altura */
+.products-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaciado-medio);
+}
+
 .card {
+    display: flex;
+    flex-direction: column;
+    /* Misma altura por fila. Se usa align-self: stretch en lugar de height: 100%,
+       porque un height explícito desactiva el estiramiento dentro de un contenedor flex con alto automático. */
+    align-self: stretch;
+    flex: 1 1 calc(50% - var(--espaciado-medio) / 2);
     background-color: var(--color-tarjeta);
     border: 1px solid #2a2a3a;
     border-radius: 8px;
     padding: 25px;
-    margin-bottom: 25px;
     transition:
         transform 0.3s ease,
         box-shadow 0.3s ease,
@@ -45,12 +59,32 @@
     transform: translateX(10px) scale(1.1);
 }
 
-.card p {
+/* Resorte invisible: absorbe el espacio libre y empuja el botón al borde inferior */
+.card__description {
+    flex-grow: 1;
     margin-bottom: 10px;
 }
 
-.card p:last-of-type {
+/* Micro-flexbox de precios: precio de oferta + precio original tachado en la misma línea base */
+.card__price-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.card__price {
     color: var(--color-oferta);
     font-weight: bold;
     font-size: 1.2em;
+}
+
+.card__price-old {
+    color: var(--color-texto);
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .card {
+        flex-basis: 100%;
+    }
 }

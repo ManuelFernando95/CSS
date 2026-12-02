@@ -9,67 +9,89 @@
 </head>
 
 <body>
-    <header class="header">
-        <nav class="header__nav">
-            <ul class="header__nav-list">
-                <li><a class="header__nav-link" href="index.html">Inicio</a></li>
-                <li><a class="header__nav-link" href="productos.html">Productos</a></li>
-                <li><a class="header__nav-link" href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
-    <aside class="aside">
-        <h2>Categorías de Productos</h2>
-        <ul class="aside__list">
-            <li><a class="aside__link" href="#">Computadores Portátiles</a></li>
-            <li><a class="aside__link" href="#">Teclados Mecánicos</a></li>
-            <li><a class="aside__link" href="#">Mouses Inalámbricos</a></li>
-            <li><a class="aside__link" href="#">Monitores y Pantallas</a></li>
-        </ul>
-    </aside>
-    <main class="main">
-        <section class="products-section">
+    <div class="app-layout">
 
-            <article class="card card--after">
-                <h2 class="card__title">Laptop de Oficina</h2>
-                <p>Computadora portátil ideal para tareas académicas y desarrollo de software con excelente rendimiento.
-                </p>
-                <p>Precio: $2.900.000</p>
-                <a href="#" class="card__button card__button--destacado">Comprar ahora</a>
-            </article>
+        <header class="header">
+            <a class="header__logo" href="index.html">Tienda de Tecnología</a>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li><a class="header__nav-link" href="index.html">Inicio</a></li>
+                    <li><a class="header__nav-link" href="productos.html">Productos</a></li>
+                    <li><a class="header__nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
 
-            <article class="card card--after">
-                <h2 class="card__title">Teclado Mecánico RGB</h2>
-                <p>Teclado ergonómico con luces personalizables y switches suaves para largas sesiones de escritura.</p>
-                <p>Precio: $280.000</p>
-                <a href="#" class="card__button">Comprar ahora</a>
-            </article>
+        <div class="main-wrapper">
+            <aside class="aside">
+                <h2>Categorías de Productos</h2>
+                <ul class="aside__list">
+                    <li><a class="aside__link" href="#">Computadores Portátiles</a></li>
+                    <li><a class="aside__link" href="#">Teclados Mecánicos</a></li>
+                    <li><a class="aside__link" href="#">Mouses Inalámbricos</a></li>
+                    <li><a class="aside__link" href="#">Monitores y Pantallas</a></li>
+                </ul>
+            </aside>
 
-            <article class="card card--after">
-                <h2 class="card__title">Mouse Inalámbrico</h2>
-                <p>Mouse óptico de alta precisión con batería recargable y conexión estable sin cables.</p>
-                <p>Precio: $125.000</p>
-                <a href="#" class="card__button">Comprar ahora</a>
-            </article>
+            <main class="main">
+                <section class="products-section">
 
-            <article class="card card--after">
-                <h2 class="card__title">Monitor Full HD 24"</h2>
-                <p>Pantalla nítida con protección ocular, perfecta para trabajar o disfrutar de contenido multimedia.
-                </p>
-                <p>Precio: $850.000</p>
-                <a href="#" class="card__button">Comprar ahora</a>
-            </article>
+                    <article class="card card--after">
+                        <h2 class="card__title">Laptop de Oficina</h2>
+                        <p class="card__description">Computadora portátil ideal para tareas académicas y desarrollo de
+                            software con excelente rendimiento.</p>
+                        <div class="card__price-wrapper">
+                            <p class="card__price">Precio: $2.900.000</p>
+                            <del class="card__price-old">$3.200.000</del>
+                        </div>
+                        <a href="#" class="card__button card__button--destacado">Comprar ahora</a>
+                    </article>
 
-        </section>
-    </main>
-    <footer class="footer">
-        <p>&copy; 2026 Todos los derechos reservados.</p>
-        <a class="footer__link" href="#">Facebook</a>
-        <a class="footer__link" href="#">Instagram</a>
-        <a class="footer__link" href="#">LinkedIn</a>
-        <a class="footer__link" href="#">Twitter</a>
-        <a class="footer__link" href="#">YouTube</a>
-    </footer>
+                    <article class="card card--after">
+                        <h2 class="card__title">Teclado Mecánico RGB</h2>
+                        <p class="card__description">Teclado ergonómico con luces personalizables y switches suaves
+                            para largas sesiones de escritura.</p>
+                        <div class="card__price-wrapper">
+                            <p class="card__price">Precio: $280.000</p>
+                            <del class="card__price-old">$350.000</del>
+                        </div>
+                        <a href="#" class="card__button">Comprar ahora</a>
+                    </article>
+
+                    <article class="card">
+                        <h2 class="card__title">Mouse Inalámbrico</h2>
+                        <p class="card__description">Mouse óptico de alta precisión con batería recargable y conexión
+                            estable sin cables.</p>
+                        <div class="card__price-wrapper">
+                            <p class="card__price">Precio: $125.000</p>
+                        </div>
+                        <a href="#" class="card__button">Comprar ahora</a>
+                    </article>
+
+                    <article class="card">
+                        <h2 class="card__title">Monitor Full HD 24"</h2>
+                        <p class="card__description">Pantalla nítida con protección ocular, perfecta para trabajar o
+                            disfrutar de contenido multimedia.</p>
+                        <div class="card__price-wrapper">
+                            <p class="card__price">Precio: $850.000</p>
+                        </div>
+                        <a href="#" class="card__button">Comprar ahora</a>
+                    </article>
+
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 Todos los derechos reservados.</p>
+            <a class="footer__link" href="#">Facebook</a>
+            <a class="footer__link" href="#">Instagram</a>
+            <a class="footer__link" href="#">LinkedIn</a>
+            <a class="footer__link" href="#">Twitter</a>
+            <a class="footer__link" href="#">YouTube</a>
+        </footer>
+
+    </div>
 </body>
 
 </html>

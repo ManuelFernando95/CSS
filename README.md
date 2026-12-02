@@ -167,3 +167,20 @@ Cuando escribimos CSS tradicional, solemos encadenar muchas etiquetas juntas (co
 BEM soluciona este problema manteniendo una especificidad plana:
 * **Todo pesa lo mismo:** Como cada pieza tiene su propia clase (ej. `.card__title` en vez de `.card h2`), casi todas las reglas dependen de una sola clase y tienen el mismo peso básico (10 puntos).
 * **Sin sorpresas en la cascada:** Al no tener selectores anidados, los estilos de un componente no afectan por accidente a otro, y aplicar una variación como `.card--destacada` funciona de forma limpia y predecible.
+
+
+## 🧩 Hallazgos Flexbox
+
+### 📐 1. Control del pie de página con `min-height: 100vh` y `flex-direction: column`
+Apilar los bloques principales en vertical (`flex-direction: column`) hace que la estructura fluya de arriba hacia abajo. Al ponerle `min-height: 100vh` al contenedor global (`.app-layout`), la página ocupa como mínimo todo el alto de la pantalla. Así, si hay poco contenido en el medio, el contenedor principal estira su altura (`flex: 1`) y empuja el `.footer` hasta el fondo para que nunca quede flotando a mitad de la vista.
+
+### ↔️ 2. Adiós a los márgenes laterales gracias a `gap`
+Antes tocaba usar `margin-left` o `margin-right` en cada enlace del menú y luego limpiar el espacio que sobraba en las esquinas con `:last-child`. Al poner `gap` directo en el contenedor flex (`.nav__list`), Flexbox calcula y reparte la separación exacta solo entre los elementos. Esto ahorra código, evita desbordamientos raros y deja que las variables de CSS controlen todo el espaciado desde un solo lugar.
+
+### 🃏 3. Tarjetas resistentes con BEM, Custom Properties y Flexbox
+Unir estas tres herramientas permitió armar tarjetas de producto sólidas y ordenadas sin importar qué tanto texto tengan:
+
+- 🧱 **BEM** ordenó las clases internas (`.card`, `.card__body`, `.card__button`) para darles estilos sin dañar otros bloques.
+- 🎨 **Custom Properties** mantuvo las medidas y separaciones iguales en todo el proyecto.
+- ⚡ **Flexbox** alineó cada tarjeta en columna con `height: 100%` y usó `flex-grow: 1` en el contenedor del texto. Ese bloque funciona como un resorte que siempre empuja el botón de compra hacia abajo, logrando que todos queden alineados sin importar si la descripción tiene dos o cinco líneas.
+
