@@ -4,7 +4,7 @@
     padding: 20px 0;
 }
 
-/* Vitrina: las tarjetas se reparten en filas de 2 y se estiran a la misma altura */
+
 .products-section {
     display: flex;
     flex-wrap: wrap;
@@ -14,8 +14,7 @@
 .card {
     display: flex;
     flex-direction: column;
-    /* Misma altura por fila. Se usa align-self: stretch en lugar de height: 100%,
-       porque un height explícito desactiva el estiramiento dentro de un contenedor flex con alto automático. */
+   
     align-self: stretch;
     flex: 1 1 calc(50% - var(--espaciado-medio) / 2);
     background-color: var(--color-tarjeta);
@@ -59,13 +58,13 @@
     transform: translateX(10px) scale(1.1);
 }
 
-/* Resorte invisible: absorbe el espacio libre y empuja el botón al borde inferior */
+
 .card__description {
     flex-grow: 1;
     margin-bottom: 10px;
 }
 
-/* Micro-flexbox de precios: precio de oferta + precio original tachado en la misma línea base */
+
 .card__price-wrapper {
     display: flex;
     justify-content: space-between;
