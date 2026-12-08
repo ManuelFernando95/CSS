@@ -184,3 +184,13 @@ Unir estas tres herramientas permitió armar tarjetas de producto sólidas y ord
 - 🎨 **Custom Properties** mantuvo las medidas y separaciones iguales en todo el proyecto.
 - ⚡ **Flexbox** alineó cada tarjeta en columna con `height: 100%` y usó `flex-grow: 1` en el contenedor del texto. Ese bloque funciona como un resorte que siempre empuja el botón de compra hacia abajo, logrando que todos queden alineados sin importar si la descripción tiene dos o cinco líneas.
 
+## 🧩 Hallazgos: Grid CSS Avanzado
+
+### 1. ¿Por qué usar `grid-template-areas` hace que el código sea más legible? 🗺️
+Porque permite dibujar el esquema visual de la página directamente en el código usando nombres claros como `header`, `sidebar` o `footer`. Así cualquier persona entiende la estructura con solo mirarla, sin tener que calcular números de filas o columnas.
+
+### 2. ¿Qué pasa al combinar `auto-fit` con `minmax()` en una galería? 🪄
+El navegador calcula cuántas columnas de un tamaño mínimo (por ejemplo, `280px`) caben en la pantalla. Si sobra espacio, reparte ese ancho restante en partes iguales (`1fr`) entre las tarjetas activas, haciendo que la galería sea totalmente adaptable sin escribir Media Queries.
+
+### 3. ¿Cuál es la regla de oro para elegir entre Grid y Flexbox? ⚖️
+Usar **Grid** para armar la estructura general en dos dimensiones (filas y columnas al mismo tiempo) y usar **Flexbox** para alinear elementos pequeños en una sola dirección (como los botones dentro de una tarjeta o los enlaces del menú).
